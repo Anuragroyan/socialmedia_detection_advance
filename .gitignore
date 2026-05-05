@@ -1,0 +1,8 @@
+.dart_tool
+.idea
+.metadata
+assets/
+build/
+*.json
+*.txt
+*.onnx
