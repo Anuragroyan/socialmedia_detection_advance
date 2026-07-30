@@ -37,8 +37,13 @@ class MainActivity : FlutterActivity() {
                     return@setMethodCallHandler
                 }
 
-                val prediction = predict(inputIds, attentionMask)
-                result.success(prediction)
+                try {
+                    val prediction = predict(inputIds, attentionMask)
+                    result.success(prediction)
+                } catch (e: Exception) {
+                    Log.e("ONNX", "Prediction failed", e)
+                    result.error("PREDICTION_FAILED", e.message, null)
+                }
             } else {
                 result.notImplemented()
             }
@@ -63,19 +68,33 @@ class MainActivity : FlutterActivity() {
 
         val inputTensor = OnnxTensor.createTensor(ortEnvironment, inputIdArray.reshape(1, 32))
         val attentionTensor = OnnxTensor.createTensor(ortEnvironment, attentionArray.reshape(1, 32))
-
         val inputs = mapOf("input_ids" to inputTensor, "attention_mask" to attentionTensor)
 
-        ortSession.use {
-            val output = it.run(inputs)
+        // NOTE: do NOT wrap ortSession in .use { } here — that closes the
+        // session after this single call, which breaks every prediction
+        // after the first one. The session is created once in
+        // configureFlutterEngine() and should live for the app's lifetime.
+        // Only close the per-call tensors/output below.
+        val output = ortSession.run(inputs)
+        try {
             val logits = (output[0].value as Array<FloatArray>)[0]
             val predictedIndex = logits.indices.maxByOrNull { i -> logits[i] } ?: 0
             return labels[predictedIndex]
+        } finally {
+            inputTensor.close()
+            attentionTensor.close()
+            output.close()
         }
     }
 
     private fun LongArray.reshape(rows: Int, cols: Int): Array<LongArray> {
         require(this.size == rows * cols) { "Invalid shape" }
         return Array(rows) { r -> LongArray(cols) { c -> this[r * cols + c] } }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (::ortSession.isInitialized) ortSession.close()
+        if (::ortEnvironment.isInitialized) ortEnvironment.close()
     }
 }
