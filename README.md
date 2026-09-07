@@ -1,71 +1,25 @@
-# 📱 Social Media Detector 
+📱 Social Media Detector
 
-# 📱 Social Media Detector is a Flutter app built with Dart that uses an ONNX machine learning model to analyze user-provided text and classify whether it is related to social media. It demonstrates on-device AI, text classification, and real-time predictions without a backend.
-🚀 Getting Started
+Social Media Detector is a Flutter application built with Dart that uses an ONNX machine learning model to analyze user-provided text and classify whether the content is related to social media. The application performs predictions directly on the device without relying on a backend or external API.
 
-Follow these steps to run the Social Media Detector Flutter app locally.
+✨ Key Features
 
-1. Clone the Repository
+* 🤖 ONNX-based machine learning text classification
+* 📱 On-device AI inference
+* ⚡ Real-time prediction from user-provided text
+* 📝 Text input and validation
+* 🔒 No backend or external API required
+* 📊 Clear classification results
+* 🧩 Demonstrates ML integration within a Flutter application
 
-git clone <repository-url>
-cd social_media_detector
+🏗️ Architecture & Workflow
 
-2. Install Dependencies
+The Flutter UI collects text input from the user and passes it to the ONNX inference layer. The trained machine learning model processes the text directly on the device and returns a classification result, which is then displayed through the Flutter interface.
 
-flutter pub get
+🛠️ Tech Stack
 
-3. Check Flutter Setup
+Flutter • Dart • ONNX • Machine Learning • Text Classification • On-Device AI
 
-Make sure Flutter and the required Android tools are configured correctly:
+🎯 Project Purpose
 
-flutter doctor
-
-4. Connect a Device
-
-Check the available devices:
-
-flutter devices
-
-Start an Android emulator or connect a physical Android device with USB debugging enabled.
-
-5. Run the Application
-
-flutter run
-
-Or run it on a specific device:
-
-flutter run -d <device-id>
-
-6. ONNX Model Configuration
-
-Make sure the ONNX model is included in the project’s assets and declared in pubspec.yaml:
-
-flutter:
-  assets:
-    - assets/model.onnx
-
-Then fetch the dependencies:
-
-flutter pub get
-
-🔄 Application Flow
-
-Launch App
-    ↓
-Enter Text
-    ↓
-ONNX Model
-    ↓
-Text Classification
-    ↓
-Social Media Detection Result
-
-🛠️ Troubleshooting
-
-If you encounter Flutter build or cache issues, run:
-
-flutter clean
-flutter pub get
-flutter run
-
-Note: Replace <repository-url> and <device-id> with the appropriate repository URL and device ID.
+This project demonstrates how machine learning models can be integrated into Flutter applications for offline, on-device text classification. It provides a practical example of combining cross-platform mobile development with AI-powered inference without requiring a server-side backend.
