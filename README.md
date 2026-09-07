@@ -1,3 +1,5 @@
+# 📱 Social Media Detector 
+
 # 📱 Social Media Detector is a Flutter app built with Dart that uses an ONNX machine learning model to analyze user-provided text and classify whether it is related to social media. It demonstrates on-device AI, text classification, and real-time predictions without a backend.
 🚀 Getting Started
 
